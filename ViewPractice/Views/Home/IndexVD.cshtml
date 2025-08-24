@@ -1,0 +1,28 @@
+﻿
+@{
+    var items = ViewData["Numbers"] as List<string>;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>IndexVD</title>
+</head>
+<body>
+    <div>
+        @if (items != null)
+        {
+            foreach (var i in items)
+            {
+                <div>@i</div>
+                <br />
+            }
+        }
+        else
+        {
+            <div>No items found.</div>
+        }
+    </div>
+</body>
+</html>

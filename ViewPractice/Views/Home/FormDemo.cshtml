@@ -1,0 +1,82 @@
+﻿
+@{
+    Layout = null;
+    List<SelectListItem> countries = new List<SelectListItem>
+{
+        new SelectListItem { Text = "India", Value = "IN" },
+        new SelectListItem { Text = "USA", Value = "US" },
+        new SelectListItem { Text = "UK", Value = "UK" }
+    };
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>FormDemo</title>
+</head>
+<body>
+    <h2>Standard HTML Helper Examples</h2>
+
+    @using (Html.BeginForm("FormDemo", "Home", FormMethod.Post))
+    {
+        <p>
+            <b>TextBox:</b><br />
+            @Html.TextBox("username")
+        </p>
+
+        <p>
+            <b>Password:</b><br />
+            @Html.Password("password")
+        </p>
+
+        <p>
+            <b>Hidden Field:</b><br />
+            @Html.Hidden("userId", "123")
+        </p>
+
+        <p>
+            <b>TextArea:</b><br />
+            @Html.TextArea("comments")
+        </p>
+
+        <p>
+            <b>CheckBox:</b><br />
+            @Html.CheckBox("agree")
+            I agree to terms
+        </p>
+
+        <p>
+            <b>Radio Buttons:</b><br />
+            @Html.RadioButton("gender", "Male") Male <br />
+            @Html.RadioButton("gender", "Female") Female
+        </p>
+
+        <p>
+            <b>DropDownList:</b><br />
+            @Html.DropDownList("country", countries)
+        </p>
+
+        <p>
+            <b>ListBox:</b><br />
+            @Html.ListBox("countryList", countries)
+        </p>
+        <br />
+        @Html.TextBox("Email") // Only name
+        <br />
+        <br />
+
+        @Html.TextBox("City", "Delhi") // Name + default value
+        <br />
+        <br />
+
+        @Html.TextBox("Name", null, new { placeholder = "Full Name", @class = "form-control" })
+
+
+
+        <p>
+            <input type="submit" value="Submit" />
+        </p>
+    }
+</body>
+</html>
